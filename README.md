@@ -1,73 +1,143 @@
+💳 Payment Orchestrator
+A production-grade full-stack payment gateway system inspired by real-world platforms like Razorpay and Stripe.
+This project demonstrates asynchronous payment processing, distributed systems concepts, job queues, and webhook reliability beyond basic CRUD applications.
 
-# Payment Orchestrator
+Developed by Viswanadham Tamada
+GitHub: https://github.com/viswa-2003/payment
 
-## 🚀 Project Overview
-Welcome to the Payment Orchestrator—a production-grade **Full-Stack Payment Gateway** designed to replicate the architecture of industry-leading payment processors like Razorpay and Stripe.
+🛠 Tech Stack (PERN + Redis)
+Microservices-inspired, containerized architecture:
 
-This project demonstrates enterprise-level concepts beyond standard CRUD operations, including **concurrent transaction processing, asynchronous job queues, and webhook delivery systems**. It solves real-world distributed systems challenges such as maintaining data consistency across merchant dashboards and customer checkout sessions.
+Database: PostgreSQL 15
 
-The system enables merchants to onboard, process secure payments, and track transaction lifecycles in real-time. It includes fault injection to simulate network latency and bank failures, showcasing system resilience.
+Backend: Node.js + Express
 
-## 🛠 Tech Stack (PERN + Redis)
-Microservices-inspired architecture using containerized components:
-- **Database:** PostgreSQL 15
-- **Backend:** Node.js + Express
-- **Queue & Caching:** Redis 7 + BullMQ
-- **Frontend:** React + Vite + TailwindCSS
-- **Orchestration:** Docker & Docker Compose
+Queue & Caching: Redis 7 + BullMQ
 
-## ✨ Key Features
-- **Merchant Dashboard:** Secure admin portal with analytics, transaction history, and API credential management
-- **Hosted Checkout Page:** Isolated micro-frontend supporting UPI and Credit Card payments (Luhn validation included)
-- **Async Payment Engine:** Redis-backed job queue for high-throughput transaction processing without blocking API requests
-- **Resilient Webhooks:** Automatic merchant notifications with exponential backoff retry logic (up to 5 attempts)
-- **Refund System:** Partial and full refund support with ledger reconciliation
-- **Idempotency Keys:** Prevents duplicate transaction processing
+Frontend (Dashboard): React + Vite + Tailwind CSS
 
-## ⚡ How to Run It
+Checkout Page: React (Isolated Micro-Frontend)
 
-1. **Clone the repository:**
-    ```bash
-    git clone https://github.com/vinodkumarpeddi/Payment
-    cd Payment
-    ```
+Orchestration: Docker & Docker Compose
 
-2. **Start all services:**
-    ```bash
-    docker-compose up -d --build
-    ```
-    Allow ~30 seconds for database initialization and seeding.
+✨ Key Features
+Merchant Dashboard
 
-3. **Verify deployment:**
-    Confirm 6 active containers: `api`, `worker`, `db`, `redis`, `dashboard`, `checkout`
+Secure admin portal
 
-## 🌐 Services Map
-| Service | URL | Purpose |
-|---------|-----|---------|
-| **Backend API** | `http://localhost:8000` | Core REST API for business logic |
-| **Merchant Dashboard** | `http://localhost:3000` | Admin portal for transaction management |
-| **Customer Checkout** | `http://localhost:3001` | Secure payment interface |
+View transactions, refunds, and webhook logs
 
-## 🧪 Quick Test Flow
+API key & secret management
 
-1. **Login to Dashboard:**
-    - Navigate to `http://localhost:3000`
-    - Email: `test@example.com`
-    - Secret: `secret_test_xyz789`
+Hosted Checkout Page
 
-2. **Create an Order:**
-    ```bash
-    curl -X POST http://localhost:8000/api/v1/orders \
-      -H "Content-Type: application/json" \
-      -H "X-Api-Key: key_test_abc123" \
-      -H "X-Api-Secret: secret_test_xyz789" \
-      -d '{"amount": 50000, "currency": "INR", "receipt": "demo_1"}'
-    ```
+Isolated checkout micro-frontend
 
-3. **Process Payment:**
-    - Copy the order `id` from the response
-    - Visit: `http://localhost:3001/checkout?order_id=YOUR_ORDER_ID`
+Supports UPI & Card payments
 
-4. **Complete Transaction:**
-    - Use test UPI: `test@upi`
-    - Verify status updates on the Dashboard automatically
+Credit card Luhn validation implemented
+
+Asynchronous Payment Engine
+
+Redis-backed BullMQ job queue
+
+High-throughput processing without blocking APIs
+
+Reliable Webhooks
+
+Automatic merchant notifications
+
+Exponential backoff retry logic (up to 5 attempts)
+
+Refund System
+
+Supports full & partial refunds
+
+Ledger-based reconciliation
+
+Idempotency Keys
+
+Prevents duplicate transaction processing
+
+Safe retries for network failures
+
+⚡ How to Run the Project
+1️⃣ Clone the repository
+bash
+Copy code
+git clone https://github.com/viswa-2003/payment.git
+cd payment
+2️⃣ Start all services using Docker
+bash
+Copy code
+docker-compose up -d --build
+⏳ Allow ~30 seconds for database initialization and seeding.
+
+3️⃣ Verify running containers
+You should see 6 running containers:
+
+api
+
+worker
+
+db
+
+redis
+
+dashboard
+
+checkout
+
+🌐 Services Map
+Service	URL	Description
+Backend API	http://localhost:8000	Core payment APIs
+Merchant Dashboard	http://localhost:3000	Admin & analytics UI
+Checkout Page	http://localhost:3001	Customer payment interface
+
+🧪 Quick Test Flow
+🔐 1. Login to Merchant Dashboard
+URL: http://localhost:3000
+
+Email: test@example.com
+
+Secret: secret_test_xyz789
+
+📦 2. Create an Order
+bash
+Copy code
+curl -X POST http://localhost:8000/api/v1/orders \
+  -H "Content-Type: application/json" \
+  -H "X-Api-Key: key_test_abc123" \
+  -H "X-Api-Secret: secret_test_xyz789" \
+  -d '{"amount": 50000, "currency": "INR", "receipt": "demo_1"}'
+💰 3. Process Payment
+Copy the order_id from the response
+
+Open in browser:
+
+bash
+Copy code
+http://localhost:3001/checkout?order_id=YOUR_ORDER_ID
+✅ 4. Complete Transaction
+Use test UPI ID: test@upi
+
+Transaction status updates automatically on the dashboard via webhooks
+
+📌 Why This Project Matters
+This project demonstrates:
+
+Real-world payment gateway architecture
+
+Async job processing & queues
+
+Distributed system reliability
+
+Dockerized microservices
+
+Enterprise-level backend design
+
+Perfect for backend / full-stack interviews and resume shortlisting.
+
+📄 License
+This project is for educational and portfolio purposes.
+
